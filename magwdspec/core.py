@@ -31,8 +31,10 @@ from .geometry import (
 )
 from .convolution import apply_zeeman_kernel
 
-
-_GEOMETRIES = ('isotropic', 'single_angle', 'gaussian_b', 'dipole')
+# Canonical (user-facing) geometry names
+_GEOMETRIES_CANONICAL = ('isotropic', 'single_angle', 'gaussian_B', 'dipole')
+# Lowercase set used for case-insensitive validation
+_GEOMETRIES_LOWER = frozenset(g.lower() for g in _GEOMETRIES_CANONICAL)
 
 
 def convolve_magnetic(
@@ -149,10 +151,10 @@ def convolve_magnetic(
         reference_wavelength = float(np.median(wavelengths))
 
     geometry = geometry.lower()
-    if geometry not in _GEOMETRIES:
+    if geometry not in _GEOMETRIES_LOWER:
         raise ValueError(
             f"Unknown geometry '{geometry}'. "
-            f"Choose one of: {_GEOMETRIES}"
+            f"Choose one of: {_GEOMETRIES_CANONICAL}"
         )
 
     # Build the Zeeman kernel for the chosen geometry
@@ -275,7 +277,7 @@ class MagneticConvolver:
             )
 
         raise ValueError(
-            f"Unknown geometry '{g}'. Choose one of: {_GEOMETRIES}"
+            f"Unknown geometry '{g}'. Choose one of: {_GEOMETRIES_CANONICAL}"
         )
 
     def convolve(self, wavelengths, flux, fill_value='edge'):

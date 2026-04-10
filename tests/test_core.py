@@ -113,7 +113,7 @@ class TestMagneticConvolver:
     def test_repr(self):
         conv = MagneticConvolver(B=1e7, geometry='isotropic',
                                   reference_wavelength=6563.0)
-        assert "1e+07" in repr(conv) or "1.00e+07" in repr(conv) or "1e7" in repr(conv).replace(" ", "") or "1e+07" in repr(conv)
+        assert any(s in repr(conv) for s in ['1e+07', '1.00e+07'])
 
     def test_convolve_matches_functional(self):
         """MagneticConvolver.convolve must match convolve_magnetic."""
