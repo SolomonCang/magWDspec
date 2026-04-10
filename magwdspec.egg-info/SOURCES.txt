@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+magwdspec/__init__.py
+magwdspec/constants.py
+magwdspec/convolution.py
+magwdspec/core.py
+magwdspec/geometry.py
+magwdspec/zeeman.py
+magwdspec.egg-info/PKG-INFO
+magwdspec.egg-info/SOURCES.txt
+magwdspec.egg-info/dependency_links.txt
+magwdspec.egg-info/requires.txt
+magwdspec.egg-info/top_level.txt
+tests/test_core.py
+tests/test_geometry.py
+tests/test_zeeman.py
